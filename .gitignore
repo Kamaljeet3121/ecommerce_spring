@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Frontend & Logs & Playwright ###
+frontend/node_modules/
+frontend/dist/
+logs/
+.playwright-mcp/

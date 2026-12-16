@@ -6,10 +6,10 @@ import lombok.Data;
 
 @Data
 public class UserLoginReq {
-
-    @Email
+    @NotBlank(message = "Email is required")
+    @Email(message = "Please enter a valid Email Id")
     private String email;
+
     @NotBlank(message = "Provide Password to Login")
     private String password;
-    private Long phone;
 }

@@ -5,13 +5,13 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
-public interface AddressRepository extends JpaRepository<Address,Long> {
+public interface AddressRepository extends JpaRepository<Address, Long> {
+    List<Address> findByUserId(Long userId);
 
-    Address findByUserIdAndIsDefaultTrue(long userId);
+    Optional<Address> findByIdAndUserId(Long id, Long userId);
 
-    List<Address> findByUser_Id(long userId);
-
-    Long id(long id);
+    Optional<Address> findByUserIdAndIsDefaultTrue(Long userId);
 }

@@ -3,7 +3,11 @@ package com.jsp.ecommerce.controller;
 import com.jsp.ecommerce.dto.AddressCreationReq;
 import com.jsp.ecommerce.dto.AddressResponse;
 import com.jsp.ecommerce.dto.AddressUpdateReq;
-import com.jsp.ecommerce.service.imp.AddressServiceImp1;
+import com.jsp.ecommerce.security.SecurityUtils;
+import com.jsp.ecommerce.service.AddressService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -13,38 +17,46 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@RequestMapping("/api/addresses")
 @RequiredArgsConstructor
-@RequestMapping("/addresses")
+@SecurityRequirement(name = "bearerAuth")
+@Tag(name = "Addresses", description = "Manage current user's shipping addresses")
 public class AddressController {
-    private final AddressServiceImp1 addService;
+
+    private final AddressService addressService;
 
     @PostMapping
-    public ResponseEntity<AddressResponse> CreateAddress(@RequestBody @Valid AddressCreationReq addressCreationReq){
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(addService.createAddress(addressCreationReq));
+    @Operation(summary = "Add a new address")
+    public ResponseEntity<AddressResponse> createAddress(@RequestBody @Valid AddressCreationReq request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(addressService.createAddress(SecurityUtils.getCurrentUserId(), request));
     }
 
     @GetMapping
-    public ResponseEntity<List<AddressResponse>> GetAddresses(@RequestParam long id){
-
-        return ResponseEntity.status(HttpStatus.FOUND).body(addService.getAddresses(id));
+    @Operation(summary = "Get my addresses")
+    public ResponseEntity<List<AddressResponse>> getMyAddresses() {
+        return ResponseEntity.ok(addressService.getAddresses(SecurityUtils.getCurrentUserId()));
     }
 
-    @PutMapping
-    public ResponseEntity<AddressResponse> updateAddress(@RequestBody @Valid AddressUpdateReq addressUpdateReq) {
-
-        return ResponseEntity.status(HttpStatus.OK).body(addService.updateAddress(addressUpdateReq));
+    @PutMapping("/{id}")
+    @Operation(summary = "Update an address")
+    public ResponseEntity<AddressResponse> updateAddress(
+            @PathVariable Long id,
+            @RequestBody @Valid AddressUpdateReq request
+    ) {
+        return ResponseEntity.ok(addressService.updateAddress(SecurityUtils.getCurrentUserId(), id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<AddressResponse> deleteAddress(@PathVariable long id){
-
-        return ResponseEntity.status(HttpStatus.OK).body(addService.deleteAddress(id));
+    @Operation(summary = "Delete an address")
+    public ResponseEntity<Void> deleteAddress(@PathVariable Long id) {
+        addressService.deleteAddress(SecurityUtils.getCurrentUserId(), id);
+        return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/{id}")
-    public ResponseEntity<AddressResponse> markDefaultAddress(@PathVariable long id){
-        return ResponseEntity.status(HttpStatus.OK).body(addService.markAddressDefault(id));
-
+    @PatchMapping("/{id}/default")
+    @Operation(summary = "Mark an address as default")
+    public ResponseEntity<AddressResponse> markDefault(@PathVariable Long id) {
+        return ResponseEntity.ok(addressService.markAddressDefault(SecurityUtils.getCurrentUserId(), id));
     }
 }

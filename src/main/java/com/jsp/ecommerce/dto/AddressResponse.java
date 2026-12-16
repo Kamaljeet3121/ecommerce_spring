@@ -1,17 +1,20 @@
 package com.jsp.ecommerce.dto;
 
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
-@JsonPropertyOrder({"id","street","City","state","country"})
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class AddressResponse {
-    private long id;
+    private Long id;
     private String street;
     private String city;
     private String state;
-    private int pincode;
+    private String pincode;
     private String country;
     private boolean isDefault;
-
 }

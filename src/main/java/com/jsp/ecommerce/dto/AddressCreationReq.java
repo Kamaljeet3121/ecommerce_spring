@@ -1,26 +1,24 @@
 package com.jsp.ecommerce.dto;
 
-import com.jsp.ecommerce.entity.User;
-import jakarta.persistence.ManyToOne;
-import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
 public class AddressCreationReq {
-    @NotBlank(message ="Empty Street Not allowed")
+    @NotBlank(message = "Street is required")
     private String street;
-    @NotBlank(message ="Empty city Not allowed")
+
+    @NotBlank(message = "City is required")
     private String city;
-    @NotBlank(message ="Empty state Not allowed")
+
+    @NotBlank(message = "State is required")
     private String state;
 
-    @Digits(integer = 6,message = "Enter 6 Digit Pin-code", fraction = 0)
-    private int pincode;
-    @NotBlank(message ="Empty country Not allowed")
+    @NotBlank(message = "Pincode is required")
+    private String pincode;
+
+    @NotBlank(message = "Country is required")
     private String country;
 
-    @NotNull
-    private long userId;
+    private boolean isDefault;
 }
